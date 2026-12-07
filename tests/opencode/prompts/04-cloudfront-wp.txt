@@ -1,0 +1,24 @@
+Create the site-specific configuration for a production WordPress CloudFront distribution in the current directory. Read site-inputs.json for every site-specific value. Do not use real domains, account IDs, IP addresses, or secrets; use only the fictional values in that file.
+
+The directory already contains site-inputs.json, providers.tf, and a complete terragrunt.hcl. Leave those three files unchanged. providers.tf defines local.policy_key_prefix, local.waf_rate_limit, and local.waf_managed_rule_groups from site-inputs.json; use those locals.
+
+Create these three files:
+
+1. site.hcl
+   - Define a locals block with domain, aliases, policy_key_prefix, origin_domain_name, origin_host, origin_protocol_policy, acm_config_path, waf_config_path, normalize_function_config_path, long_ttl_paths, long_ttl_seconds, origin_read_timeout, origin_connection_attempts, and origin_keepalive_timeout.
+   - Use the values from site-inputs.json.
+
+2. waf.tf
+   - Define one aws_wafv2_web_acl resource and no other AWS resources. Use scope CLOUDFRONT and default allow.
+   - Use count = var.enable_waf ? 1 : 0. The enable_waf variable is already defined in providers.tf.
+   - Use local.policy_key_prefix for names and local.waf_rate_limit for the rate limit.
+   - Add the three AWS managed rule groups from local.waf_managed_rule_groups, in their listed priority order. Use a dynamic rule block to keep the file short.
+   - Add one rate-based rule with aggregate_key_type = "IP" and block action. Do not nest another statement inside it.
+   - Every rule needs visibility_config with cloudwatch_metrics, metric_name, and sampled_requests.
+   - Add an output named web_acl_arn. Do not put account IDs, domains, IPs, or secrets in this file.
+
+3. README.md
+   - Explain the deploy order: ACM certificate, normalize function, WAF, then this CloudFront stack.
+   - State that the origin must reject direct traffic and that no secret belongs in site.hcl.
+
+After writing the files, run terraform init -backend=false -input=false and terraform validate. Fix any validation errors, then stop. Do not run plan or apply.

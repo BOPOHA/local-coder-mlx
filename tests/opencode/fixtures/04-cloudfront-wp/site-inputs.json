@@ -1,0 +1,23 @@
+{
+  "domain": "example.com",
+  "aliases": ["example.com", "www.example.com"],
+  "policy_key_prefix": "example_com",
+  "origin_domain_name": "origin.example.com",
+  "origin_host": "www.example.com",
+  "origin_protocol_policy": "https-only",
+  "origin_read_timeout": 30,
+  "origin_connection_attempts": 3,
+  "origin_keepalive_timeout": 60,
+  "acm_config_path": "../../common-resources/acm/example.com",
+  "waf_config_path": "../../waf/example.com",
+  "normalize_function_config_path": "../function-example-normalize",
+  "long_ttl_paths": ["/all-review", "/all-review/*"],
+  "long_ttl_seconds": 1200,
+  "enable_waf": true,
+  "waf_rate_limit": 2000,
+  "waf_managed_rule_groups": [
+    {"name": "AWSManagedRulesCommonRuleSet", "priority": 10},
+    {"name": "AWSManagedRulesKnownBadInputsRuleSet", "priority": 20},
+    {"name": "AWSManagedRulesWordPressRuleSet", "priority": 30}
+  ]
+}

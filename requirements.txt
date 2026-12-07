@@ -1,2 +1,5 @@
-mlx-lm==0.32.2
-mlx-vlm==0.7.12
+# oMLX 0.8.5 is published as macOS wheels on GitHub, not on PyPI.
+# Keep the Python ABI marker in sync with the wheel filenames.
+omlx[grammar] @ https://github.com/jundot/omlx/releases/download/v0.8.5/omlx-0.8.5-cp311-cp311-macosx_15_0_universal2.whl ; python_version == "3.11"
+omlx[grammar] @ https://github.com/jundot/omlx/releases/download/v0.8.5/omlx-0.8.5-cp312-cp312-macosx_15_0_universal2.whl ; python_version == "3.12"
+omlx[grammar] @ https://github.com/jundot/omlx/releases/download/v0.8.5/omlx-0.8.5-cp313-cp313-macosx_15_0_universal2.whl ; python_version == "3.13"

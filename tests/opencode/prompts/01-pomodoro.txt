@@ -1,0 +1,8 @@
+Create a single file named index.html in the current directory. Use the write tool to create it directly; do not paste the implementation in your reply. It must be a self-contained Pomodoro timer with inline CSS and JavaScript and no external resources.
+
+Requirements:
+- Show a 25:00 countdown and Start, Pause, and Reset buttons.
+- Start counts down once per second; Pause stops it; Reset restores 25:00.
+- At 00:00 show "Done!" and disable Start until Reset.
+- Use a short page title, readable responsive styling, and accessible button labels.
+- Do not create any other files.

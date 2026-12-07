@@ -1,0 +1,10 @@
+Create a Python 3 command-line todo app in the current directory using only the standard library. Create exactly these files: todo.py, test_todo.py, and README.md. Use the write/edit tools to create files directly and the bash tool to run the tests; do not paste the implementation in your reply.
+
+Requirements:
+- todo.py uses argparse and supports: add TEXT, list, done ID, remove ID.
+- Store tasks in JSON. Use the TODO_FILE environment variable as the file path when set, otherwise todo.json in the current directory.
+- list prints each task ID, status, and text. done marks a task complete. remove deletes it.
+- Handle a missing or corrupt JSON file with a clear error instead of a traceback.
+- test_todo.py uses unittest and covers add, list, done, and remove.
+- README.md shows example commands.
+- Run the tests and make sure they pass. Do not modify files outside the current directory.

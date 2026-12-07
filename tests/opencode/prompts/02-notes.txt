@@ -1,0 +1,9 @@
+Create a small notes app in the current directory using exactly these files: index.html, styles.css, and app.js. Use the write tool to create the files directly; do not paste the implementation in your reply. Do not use external libraries, fonts, or network requests.
+
+Requirements:
+- A labeled input and an Add button create a note.
+- Show all notes, with a Delete button per note and a visible empty state.
+- A search field filters notes as the user types.
+- Persist notes in localStorage and restore them on reload.
+- Render note text with textContent, not innerHTML.
+- Use responsive, readable styling and accessible labels.

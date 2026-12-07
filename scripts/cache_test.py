@@ -22,7 +22,7 @@ def call(messages):
     try:
         data = json.load(urllib.request.urlopen(req, timeout=900))
     except OSError as e:
-        sys.exit(f"Server not reachable at {url} ({e}) - run 'make qwen38' first")
+        sys.exit(f"Server not reachable at {url} ({e}) - run 'make' or 'make qwen4' first")
     usage = data["usage"]
     cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0)
     elapsed = time.time() - start
