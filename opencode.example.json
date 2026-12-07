@@ -33,7 +33,7 @@
       }
     }
   },
-  "model": "omlx/mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit",
+  "model": "omlx/mlx-community/Qwen4-35B-A3B-oQ3e-mtp",
   "agents": {
     "local": {
       "description": "Trimmed prompt/tools for small local models (~10 KB request instead of ~51 KB)",
